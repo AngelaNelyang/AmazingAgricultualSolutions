@@ -1,0 +1,250 @@
+/* ============================================================
+   Amazing Agricultural Solutions — Animations
+   ============================================================ */
+
+/* ---------- Keyframes ---------- */
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(8px); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(26,107,26,.4); }
+  50%       { box-shadow: 0 0 0 12px rgba(26,107,26,0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes drawLine {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Scroll-triggered reveal classes ---------- */
+/* Elements start invisible; JS adds .revealed when in viewport */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+.reveal-left.revealed { opacity: 1; transform: none; }
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+.reveal-right.revealed { opacity: 1; transform: none; }
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(.92);
+  transition: opacity .65s ease, transform .65s ease;
+}
+.reveal-scale.revealed { opacity: 1; transform: none; }
+
+/* Stagger delays (applied to nth children) */
+.stagger > *:nth-child(1) { transition-delay: .05s; }
+.stagger > *:nth-child(2) { transition-delay: .12s; }
+.stagger > *:nth-child(3) { transition-delay: .19s; }
+.stagger > *:nth-child(4) { transition-delay: .26s; }
+.stagger > *:nth-child(5) { transition-delay: .33s; }
+.stagger > *:nth-child(6) { transition-delay: .40s; }
+.stagger > *:nth-child(7) { transition-delay: .47s; }
+.stagger > *:nth-child(8) { transition-delay: .54s; }
+.stagger > *:nth-child(9) { transition-delay: .61s; }
+.stagger > *:nth-child(10) { transition-delay: .68s; }
+
+/* ---------- Hero animations ---------- */
+.hero-animate-1 { animation: fadeInUp .8s ease .2s both; }
+.hero-animate-2 { animation: fadeInUp .8s ease .4s both; }
+.hero-animate-3 { animation: fadeInUp .8s ease .6s both; }
+.hero-animate-4 { animation: fadeInUp .8s ease .8s both; }
+.hero-animate-5 { animation: fadeInUp .8s ease 1s both; }
+
+/* ---------- Hover micro-interactions ---------- */
+.hover-lift {
+  transition: transform 280ms ease, box-shadow 280ms ease;
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0,0,0,.12);
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 0 3px rgba(26,107,26,.25);
+}
+
+/* Ripple effect on buttons */
+.btn {
+  overflow: hidden;
+  position: relative;
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,.35);
+  transform: scale(0);
+  animation: ripple-grow .6s ease-out;
+  pointer-events: none;
+}
+
+@keyframes ripple-grow {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* ---------- Loading bar ---------- */
+.page-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--green-600), var(--gold-500));
+  z-index: 9999;
+  transition: width .3s ease;
+}
+
+/* ---------- Floating label inputs ---------- */
+.form-floating {
+  position: relative;
+}
+
+.form-floating .form-control:focus + .form-label,
+.form-floating .form-control:not(:placeholder-shown) + .form-label {
+  transform: translateY(-22px) scale(.85);
+  color: var(--green-700);
+}
+
+/* ---------- Image overlay animation ---------- */
+.img-overlay-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.img-overlay-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(13,61,13,.7) 100%);
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+
+.img-overlay-wrap:hover::after { opacity: 1; }
+
+.img-overlay-wrap img {
+  transition: transform .5s ease;
+}
+
+.img-overlay-wrap:hover img { transform: scale(1.06); }
+
+/* ---------- Gradient text ---------- */
+.gradient-text {
+  background: linear-gradient(135deg, var(--green-600), var(--gold-500));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---------- Pulse badge ---------- */
+.pulse-badge {
+  position: relative;
+}
+
+.pulse-badge::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  background: var(--green-500);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+/* ---------- Progress bar ---------- */
+.progress-bar-wrap {
+  background: var(--neutral-200);
+  border-radius: var(--radius-full);
+  height: 8px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--green-600), var(--gold-500));
+  width: 0;
+  transition: width 1.2s ease;
+}
+
+/* ---------- Prefers-reduced-motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .hero-bg { background-attachment: scroll; }
+  .reveal, .reveal-left, .reveal-right, .reveal-scale { opacity: 1 !important; transform: none !important; }
+}
